@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width,initial-scale=1" name="viewport" />
-    <title>Ottica Dal Canto a Cecina | Montature e Occhiali</title>
+    <title>Ottica Dal Canto | Montature e Occhiali</title>
     <meta
       content="Ottica Dal Canto a Cecina: montature da vista e da sole, lenti progressive e lenti a contatto. Scopri la collezione e richiedi un appuntamento."
       name="description"
@@ -97,11 +97,103 @@
           width="1055"
           height="610"
       /></a>
-      <nav>
-        <a href="#catalogo">Collezione</a><a href="#lenti">Su misura</a
+      <nav class="desktop-nav" aria-label="Navigazione principale">
+        <a href="#lenti">Su misura</a
         ><a class="btn" href="#appuntamento">Prenota ↗</a
         ><a href="#dove">Contatti</a>
+        <div class="desktop-socials" aria-label="Social">
+          <a
+            aria-label="Instagram"
+            href="https://www.instagram.com/ottica.dalcanto.cecina/?utm_source=ig_web_button_share_sheet"
+            rel="noopener noreferrer"
+            target="_blank"
+            title="Seguici su Instagram"
+          ><svg aria-hidden="true" viewBox="0 0 24 24">
+            <rect height="17" rx="5" width="17" x="3.5" y="3.5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.7" r=".8" />
+          </svg></a>
+          <a
+            aria-label="Facebook"
+            href="https://www.facebook.com/ottica.dalcanto.cecina/"
+            rel="noopener noreferrer"
+            target="_blank"
+            title="Seguici su Facebook"
+          ><svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M14.2 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V4a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.8v8" />
+          </svg></a>
+        </div>
       </nav>
+      <button
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label="Apri menu"
+        class="mobile-menu-button"
+        id="mobile-menu-button"
+        type="button"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+      <div class="mobile-menu-backdrop" data-mobile-menu-close hidden></div>
+      <aside
+        aria-hidden="true"
+        aria-label="Menu mobile"
+        class="mobile-menu"
+        id="mobile-menu"
+        inert
+      >
+        <div class="mobile-menu-header">
+          <a aria-label="Ottica Dal Canto, homepage" class="mobile-menu-brand" href="#">
+            <img alt="Ottica Dal Canto" src="assets/logo.avif" width="1055" height="610" />
+          </a>
+          <button
+            aria-label="Chiudi menu"
+            class="mobile-menu-close"
+            data-mobile-menu-close
+            type="button"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m5 5 14 14M19 5 5 19" />
+            </svg>
+          </button>
+        </div>
+        <nav aria-label="Navigazione mobile" class="mobile-menu-links">
+          <a class="mobile-menu-featured" data-mobile-menu-link href="#montature">Montature</a>
+          <a data-mobile-menu-link href="#servizi">Servizi</a>
+          <a data-mobile-menu-link href="#lenti">Su misura</a>
+          <a data-mobile-menu-link href="#appuntamento">Appuntamento</a>
+          <a data-mobile-menu-link href="#dove">Contatti</a>
+        </nav>
+        <div class="mobile-menu-footer">
+          <p>Seguici</p>
+          <div class="mobile-menu-socials">
+            <a
+              aria-label="Instagram"
+              href="https://www.instagram.com/ottica.dalcanto.cecina/?utm_source=ig_web_button_share_sheet"
+              rel="noopener noreferrer"
+              target="_blank"
+              title="Seguici su Instagram"
+              ><svg aria-hidden="true" viewBox="0 0 24 24">
+                <rect height="17" rx="5" width="17" x="3.5" y="3.5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.7" r=".8" class="social-dot" />
+              </svg><span>Instagram</span></a
+            >
+            <a
+              aria-label="Facebook"
+              href="https://www.facebook.com/ottica.dalcanto.cecina/"
+              rel="noopener noreferrer"
+              target="_blank"
+              title="Seguici su Facebook"
+              ><svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M14.2 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V4a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.8v8" />
+              </svg><span>Facebook</span></a
+            >
+          </div>
+        </div>
+      </aside>
     </header>
     <section class="hero">
       <div class="hero-copy">
@@ -111,7 +203,7 @@
           Una montatura che racconta chi sei. Scopri il tuo stile, prova gli
           occhiali e incontra il tuo ottico.
         </p>
-        <a class="btn" href="#catalogo">Scopri le marche ↗</a
+        <a class="btn" href="#montature">Scopri le montature ↗</a
         ><a class="quiet" href="#appuntamento">Prenota una consulenza</a>
       </div>
       <div class="hero-visual">
@@ -190,15 +282,6 @@
           </article>
         </div>
       </div>
-    </section>
-    <section class="dark" id="catalogo">
-      <div class="tag">02 / COLLEZIONE</div>
-      <h2>La collezione, per te.</h2>
-      <p>
-        Scegli il tuo marchio preferito e componi la montatura che desideri
-        provare in negozio. Disponibilità da confermare.
-      </p>
-      <div class="grid" id="products"></div>
     </section>
     <section class="catalog" id="montature">
       <div class="wrap">
@@ -535,6 +618,46 @@
         </div>
       </div>
     </section>
+    <section class="reviews" id="recensioni">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Dicono di noi</div>
+            <h2>Le parole dei nostri clienti.</h2>
+          </div>
+          <div class="reviews-summary" id="reviews-summary">
+            <strong id="reviews-average">4,9</strong>
+            <div>
+              <div
+                aria-label="Valutazione media"
+                class="reviews-summary-stars"
+                id="reviews-summary-stars"
+              >★★★★★</div>
+              <span id="reviews-count">18 recensioni</span>
+            </div>
+          </div>
+        </div>
+        <div class="reviews-actions">
+          <a
+            class="button"
+            href="https://share.google/VeCMXJY3h8y284d6h"
+            rel="noopener noreferrer"
+            target="_blank"
+            >Leggi tutte le recensioni su Google</a
+          >
+          <a
+            class="button light"
+            href="https://share.google/VeCMXJY3h8y284d6h"
+            rel="noopener noreferrer"
+            target="_blank"
+            >Lascia una recensione</a
+          >
+        </div>
+        <p class="reviews-attribution">
+          Recensioni pubblicate su Google Business Profile. Powered by Google.
+        </p>
+      </div>
+    </section>
     <section class="visit" id="dove">
       <div class="wrap">
         <div class="section-head">
@@ -672,13 +795,6 @@
             <p>PEC: <strong>dalcantofrancesca@livornopec.it</strong></p>
           </div>
         </div>
-        <nav aria-label="Informazioni e assistenza" class="footer-links">
-          <a href="#feedback-info">Segnala un problema / feedback</a
-          ><a href="#condizioni">Condizioni di vendita</a
-          ><a href="#privacy">Privacy policy</a
-          ><a href="#cookie-info">Gestisci cookie</a
-          ><a href="#dove">Contatti</a>
-        </nav>
         <details class="legal-detail" id="feedback-info">
           <summary>Segnala un problema / feedback</summary>
           <div class="legal-detail-content">
@@ -703,99 +819,6 @@
               della vendita.
             </p>
           </div>
-        </details>
-        <details class="legal-detail" id="privacy">
-          <summary>Privacy policy</summary>
-          <div class="legal-detail-content">
-            <p>
-              <strong>Titolare:</strong> Ottica Dal Canto di Dal Canto
-              Francesca, Piazza della Libertà 34, 57023 Cecina (LI). Contatto:
-              <a href="mailto:otticadalcanto@libero.it"
-                >otticadalcanto@libero.it</a
-              >
-              · <a href="tel:+390586631787">0586 631787</a>.
-            </p>
-            <p>
-              <strong>Dati e finalità:</strong> nome, telefono, giorno
-              preferito, servizio richiesto, preferenze per la montatura e note
-              facoltative vengono inseriti nel messaggio email che l’utente
-              sceglie di inviare, per rispondere e gestire l’appuntamento. Non
-              inserire dati sanitari o informazioni non necessarie nelle note.
-            </p>
-            <p>
-              <strong>Modalità e base:</strong> il modulo apre Gmail o il
-              programma email dell’utente; il sito non spedisce il messaggio
-              autonomamente. La gestione della richiesta è necessaria per
-              rispondere a una richiesta dell’interessato. Se si conclude un
-              acquisto, i dati pertinenti possono essere trattati per obblighi
-              amministrativi e contabili previsti dalla legge. Comunicazioni
-              promozionali richiedono una base giuridica separata.
-            </p>
-            <p>
-              Conservazione e destinatari: le richieste transitano attraverso il
-              servizio email scelto e il servizio di posta del negozio. Il
-              criterio proposto è 6 mesi dalla chiusura della comunicazione; il
-              titolare deve confermare tempi effettivi, accessi e cancellazione.
-              Gli eventuali documenti contabili seguono gli obblighi di legge.
-            </p>
-            <p>
-              <strong>Diritti:</strong> puoi chiedere accesso, rettifica,
-              cancellazione, limitazione e, nei casi previsti, portabilità o
-              opporti al trattamento, scrivendo all’indirizzo email sopra
-              indicato. Puoi inoltre proporre reclamo al Garante per la
-              protezione dei dati personali. L’informativa deve essere
-              completata con i tempi di conservazione effettivi e verificata dal
-              titolare prima della pubblicazione.
-            </p>
-            <p>
-              <strong>Identificativi del titolare:</strong> partita IVA
-              01558390504 · codice fiscale DLCFNC74R51C415F · PEC
-              dalcantofrancesca@livornopec.it.
-            </p>
-            <p>
-              Foto: le immagini originali sono salvate in formato AVIF nella
-              cartella assets del sito. Prima della pubblicazione il titolare
-              deve autorizzarne l’uso e verificare i diritti delle persone
-              ritratte.
-            </p>
-            <p>
-              Caratteri: il sito usa caratteri di sistema, senza Google Fonts.
-            </p>
-            <p>
-              <strong>Anteprima 3D:</strong> la montatura interattiva viene
-              disegnata nel browser con Three.js versione r128, caricata da
-              cdnjs (cdnjs.cloudflare.com). La libreria serve a creare e ruotare
-              il modello 3D; le preferenze di montatura selezionate restano nel
-              browser fino a quando l’utente decide di inserirle nella richiesta
-              email. Il caricamento della libreria comunica al CDN i dati
-              tecnici della richiesta. Three.js è distribuita con licenza MIT:
-              <a
-                href="https://threejs.org/license/"
-                rel="noopener"
-                target="_blank"
-                >licenza e avviso copyright</a
-              >.
-            </p>
-            <p>
-              Il modulo appuntamento prepara un messaggio Gmail con i dati
-              inseriti; Google riceve tali dati quando viene aperta la schermata
-              di composizione. Il sito non invia autonomamente la richiesta:
-              l’utente può controllare il messaggio e premere Invia.
-            </p>
-            <p>
-              Questa informativa descrive i componenti presenti nel codice del
-              sito. Prima della pubblicazione il titolare deve verificare con un
-              controllo tecnico i cookie e le richieste effettivamente generati,
-              completare i dati identificativi e i tempi di conservazione reali,
-              e aggiornare il testo se cambia qualche fornitore o funzione.
-            </p>
-          </div>
-          <p>
-            Catalogo e codici dimostrativi possono essere salvati localmente nel
-            browser. Il configuratore graduazioni e il monitoraggio sono
-            simulazioni: usare solo dati inventati. Non inviare prescrizioni o
-            dati sanitari tramite il modulo email.
-          </p>
         </details>
         <details class="legal-detail" id="cookie-info">
           <summary>Gestisci cookie</summary>
@@ -845,15 +868,19 @@
             </p>
           </div>
         </details>
+        <div class="legal-detail privacy-footer-link">
+          <a href="privacy.html">Privacy policy</a>
+        </div>
         <div class="footer-bottom">
           <small
             >© <span id="year"></span> Ottica Dal Canto · Fotografie
-            originali.</small
-          ><a href="#privacy">Privacy</a>
+            originali.</small>
         </div>
       </div>
     </footer>
     <script src="script.js"></script>
+    <script src="mobile-menu.js"></script>
+    <script src="footer.js"></script>
     <dialog
       aria-labelledby="cookie-title"
       class="cookie-panel"
