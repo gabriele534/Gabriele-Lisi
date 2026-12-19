@@ -22,8 +22,16 @@
       button.setAttribute('aria-haspopup','listbox');
       button.setAttribute('aria-expanded','false');
       const label=select.closest('label');
+      select.tabIndex=-1;
       const labelText=label ? [...label.childNodes].find(node => node.nodeType===Node.TEXT_NODE)?.textContent.trim() : '';
       button.setAttribute('aria-label',labelText || 'Scegli');
+      if(label){
+        label.addEventListener('click',event=>{
+          if(event.target.closest('.custom-select-button,.custom-select-menu'))return;
+          event.preventDefault();
+          button.click();
+        });
+      }
 
       const menu=document.createElement('div');
       menu.className='custom-select-menu';
@@ -98,6 +106,7 @@
       wrapper.append(dateInput);
 
       dateInput.classList.add('custom-native-date');
+      dateInput.tabIndex=-1;
       const button=document.createElement('button');
       button.type='button';
       button.className='custom-date-button';
@@ -109,6 +118,14 @@
       menu.setAttribute('role','dialog');
       menu.setAttribute('aria-label','Seleziona una data');
       wrapper.append(button,menu);
+      const dateLabel=dateInput.closest('label');
+      if(dateLabel){
+        dateLabel.addEventListener('click',event=>{
+          if(event.target.closest('.custom-date-button,.custom-date-menu'))return;
+          event.preventDefault();
+          button.click();
+        });
+      }
 
       const dateText=button.querySelector('.custom-date-text');
       const today=new Date();
@@ -237,7 +254,7 @@ let selectedFrame='',frameKind='vista';
     function clearFrame(){while(frameGroup.children.length){const object=frameGroup.children[0];frameGroup.remove(object);object.traverse(child=>{if(child.geometry)child.geometry.dispose();if(child.material){if(Array.isArray(child.material))child.material.forEach(m=>m.dispose());else child.material.dispose();}});}}
     function addTube(points,material3d,radius,closed=false){const curve=new THREE.CatmullRomCurve3(points,closed,'centripetal');frameGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve,64,radius,8,closed),material3d));}
     function lensPoints(cx,rx,ry,shapeName,scaleX){const pts=[];for(let i=0;i<64;i++){const t=i/64*Math.PI*2,c=Math.cos(t),s=Math.sin(t);let x,y;if(shapeName==='squadrata'){x=Math.sign(c)*Math.pow(Math.abs(c),.42)*rx;y=Math.sign(s)*Math.pow(Math.abs(s),.42)*ry;}else if(shapeName==='cat-eye'){x=c*rx;y=s*ry+Math.max(0,c)*.14;}else if(shapeName==='aviator'){x=c*rx*(.78+.22*(s+1)/2);y=s*ry;}else{x=c*rx;y=s*ry;}pts.push(new THREE.Vector3(cx+x*scaleX,y,0));}return pts;}
-    function addLens(points,tinted){const path=new THREE.Shape();path.moveTo(points[0].x,points[0].y);points.slice(1).forEach(point=>path.lineTo(point.x,point.y));path.closePath();const glass=new THREE.MeshPhysicalMaterial({color:tinted?0x26373c:0xe7f0eb,metalness:tinted?.08:0,roughness:tinted?.2:.13,transparent:true,opacity:tinted?.82:.12,side:THREE.DoubleSide,depthWrite:false});const lens=new THREE.Mesh(new THREE.ShapeGeometry(path,48),glass);lens.position.z=-.004;frameGroup.add(lens);}
+    function addLens(points,tinted){const path=new THREE.Shape();path.moveTo(points[0].x,points[0].y);points.slice(1).forEach(point=>path.lineTo(point.x,point.y));path.closePath();const glass=new THREE.MeshPhysicalMaterial({color:tinted?0x26373c:0xe7f0eb,metalness:tinted?.12:0,roughness:tinted?.18:.13,transparent:true,opacity:tinted?.88:.12,side:THREE.DoubleSide,depthWrite:false});const lens=new THREE.Mesh(new THREE.ShapeGeometry(path,48),glass);lens.position.z=-.004;frameGroup.add(lens);}
     function addDetailSphere(x,y,z,scale,material3d){const mesh=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),material3d);mesh.position.set(x,y,z);mesh.scale.set(scale[0],scale[1],scale[2]);frameGroup.add(mesh);}
     function renderFrame(){
       if(!frameGroup)return;
@@ -256,13 +273,47 @@ let selectedFrame='',frameKind='vista';
       });
     }
     function applyYaw(){if(frameGroup)frameGroup.rotation.y=yaw*Math.PI/180;const display=((yaw%360)+360)%360;frameAngle.value=Math.round(display);}
-    function updatePreview(){document.getElementById('preview-description').textContent=['Anteprima montatura 3D',frameKind==='vista'?'da vista':'da sole',brand.value,material.options[material.selectedIndex].text.toLowerCase(),shape.options[shape.selectedIndex].text.toLowerCase(),color.options[color.selectedIndex].text.toLowerCase()].join(' · ');renderFrame();}
+    function updatePreview(){
+      stage.dataset.kind=frameKind;
+      document.querySelectorAll('[data-kind]').forEach(button=>{
+        const active=button.dataset.kind===frameKind;
+        button.setAttribute('aria-pressed',String(active));
+        button.classList.toggle('is-active',active);
+      });
+      document.getElementById('preview-description').textContent=['Anteprima montatura 3D',frameKind==='vista'?'da vista':'da sole',brand.value,material.options[material.selectedIndex].text.toLowerCase(),shape.options[shape.selectedIndex].text.toLowerCase(),color.options[color.selectedIndex].text.toLowerCase()].join(' · ');
+      status.textContent=frameKind==='sole'?'Anteprima occhiali da sole':'Anteprima occhiali da vista';
+      renderFrame();
+    }
     function preferenceText(){return `${frameKind==='vista'?'Occhiali da vista':'Occhiali da sole'} · marca ${brand.value} · ${material.options[material.selectedIndex].text} · ${thickness.options[thickness.selectedIndex].text.toLowerCase()} · vestibilità ${widthSelect.value} · forma ${shape.options[shape.selectedIndex].text.toLowerCase()} · colore ${color.options[color.selectedIndex].text.toLowerCase()}`;}
     function clearSavedPreference(){selectedFrame='';const summary=document.getElementById('preference-summary');summary.classList.remove('show');document.getElementById('form-selected').textContent='';document.getElementById('bookModel').value='';}
     [material,thickness,widthSelect,shape,color,brand].forEach(control=>control.addEventListener('change',()=>{clearSavedPreference();updatePreview();}));
     document.querySelectorAll('[data-kind]').forEach(button=>button.addEventListener('click',()=>{frameKind=button.dataset.kind;clearSavedPreference();document.querySelectorAll('[data-kind]').forEach(other=>other.setAttribute('aria-pressed',other===button));updatePreview();}));
     frameAngle.addEventListener('input',()=>{yaw=Number(frameAngle.value);applyYaw();});document.getElementById('reset-view').addEventListener('click',()=>{yaw=0;applyYaw();});
-    document.getElementById('save-preference').addEventListener('click',()=>{selectedFrame=preferenceText();const summary=document.getElementById('preference-summary');summary.textContent=`Preferenza aggiunta alla visita: ${selectedFrame}.`;summary.classList.add('show');document.getElementById('form-selected').textContent=`Montatura richiesta: ${selectedFrame}`;const servizio=document.getElementById('servizio');servizio.value=frameKind==='vista'?'Consulenza occhiali da vista':'Occhiali da sole';servizio.dispatchEvent(new Event('change',{bubbles:true}));document.getElementById('bookModel').value=selectedFrame;document.getElementById('appuntamento').scrollIntoView({behavior:'smooth'});location.hash='appuntamento';});
+    document.getElementById('save-preference').addEventListener('click',()=>{
+      selectedFrame=preferenceText();
+      const summary=document.getElementById('preference-summary');
+      summary.textContent=`Preferenza aggiunta alla visita: ${selectedFrame}.`;
+      summary.classList.add('show');
+      document.getElementById('form-selected').textContent=`Montatura richiesta: ${selectedFrame}`;
+      const servizio=document.getElementById('servizio');
+      servizio.value=frameKind==='vista'?'Consulenza occhiali da vista':'Occhiali da sole';
+      servizio.dispatchEvent(new Event('change',{bubbles:true}));
+      document.getElementById('bookModel').value=selectedFrame;
+      document.getElementById('appuntamento').scrollIntoView({behavior:'smooth'});
+      location.hash='appuntamento';
+    });
+
+    const lensForm=document.getElementById('lensform');
+    if(lensForm){
+      lensForm.onsubmit=null;
+      lensForm.addEventListener('submit',event=>{
+        event.preventDefault();
+        if(!lensForm.reportValidity())return;
+        const data=new FormData(lensForm);
+        const lines=[...data.entries()].filter(([,value])=>String(value).trim()).map(([name,value])=>`${name}: ${value}`);
+        document.getElementById('lensout').textContent=lines.join('\n');
+      });
+    }
     createScene();updatePreview();applyYaw();document.getElementById('year').textContent=new Date().getFullYear();
     const dateField=document.getElementById('giorno'),today=new Date();dateField.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
     document.getElementById('booking-form').addEventListener('submit',e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;const data=new FormData(e.currentTarget),subject='Richiesta appuntamento — '+data.get('nome');const body=`Buongiorno Ottica Dal Canto,\n\nvorrei richiedere un appuntamento.\n\nNome: ${data.get('nome')}\nTelefono: ${data.get('telefono')}\nEsigenza: ${data.get('servizio')}\nPreferenza montatura: ${selectedFrame||document.getElementById('bookModel').value||'nessuna indicata'}\nGiorno preferito: ${data.get('giorno')}\nNote: ${data.get('messaggio')||'—'}\n\nResto in attesa di conferma. Grazie.`;const params=new URLSearchParams({view:'cm',fs:'1',to:'otticadalcanto@libero.it',su:subject,body}),gmailUrl='https://mail.google.com/mail/?'+params.toString();document.getElementById('success').style.display='block';const composeWindow=window.open(gmailUrl,'_blank');if(composeWindow){composeWindow.opener=null;}else{window.location.href=`mailto:otticadalcanto@libero.it?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;}});
