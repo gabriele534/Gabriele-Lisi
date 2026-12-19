@@ -1,4 +1,217 @@
-(()=>{let selectedFrame='',frameKind='vista';
+(()=>{ 
+    const closeCustomSelects = (except) => {
+      document.querySelectorAll('.custom-select.is-open').forEach(wrapper => {
+        if (wrapper === except) return;
+        wrapper.classList.remove('is-open');
+        wrapper.querySelector('.custom-select-button')?.setAttribute('aria-expanded','false');
+      });
+    };
+
+    document.querySelectorAll('select').forEach((select, index) => {
+      if (select.classList.contains('custom-native-select')) return;
+      select.classList.add('custom-native-select');
+
+      const wrapper=document.createElement('span');
+      wrapper.className='custom-select';
+      select.after(wrapper);
+      wrapper.append(select);
+
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='custom-select-button';
+      button.setAttribute('aria-haspopup','listbox');
+      button.setAttribute('aria-expanded','false');
+      const label=select.closest('label');
+      const labelText=label ? [...label.childNodes].find(node => node.nodeType===Node.TEXT_NODE)?.textContent.trim() : '';
+      button.setAttribute('aria-label',labelText || 'Scegli');
+
+      const menu=document.createElement('div');
+      menu.className='custom-select-menu';
+      menu.setAttribute('role','listbox');
+      menu.id=`custom-select-menu-${index}`;
+      button.setAttribute('aria-controls',menu.id);
+
+      const sync=()=>{
+        const selected=select.options[select.selectedIndex];
+        button.textContent=selected?.textContent || 'Scegli';
+        menu.querySelectorAll('button').forEach(option=>{
+          const active=option.dataset.value===select.value;
+          option.classList.toggle('is-selected',active);
+          option.setAttribute('aria-selected',String(active));
+        });
+      };
+
+      [...select.options].forEach(option=>{
+        const item=document.createElement('button');
+        item.type='button';
+        item.role='option';
+        item.dataset.value=option.value;
+        item.textContent=option.textContent;
+        item.addEventListener('click',()=>{
+          select.value=option.value;
+          select.dispatchEvent(new Event('change',{bubbles:true}));
+          sync();
+          wrapper.classList.remove('is-open');
+          button.setAttribute('aria-expanded','false');
+          button.focus();
+        });
+        menu.append(item);
+      });
+
+      const close=(restoreFocus=false)=>{
+        wrapper.classList.remove('is-open');
+        button.setAttribute('aria-expanded','false');
+        if(restoreFocus)button.focus();
+      };
+
+      button.addEventListener('click',()=>{
+        const open=!wrapper.classList.contains('is-open');
+        closeCustomSelects(wrapper);
+        wrapper.classList.toggle('is-open',open);
+        button.setAttribute('aria-expanded',String(open));
+        if(open)menu.querySelector('.is-selected')?.focus();
+      });
+      button.addEventListener('keydown',event=>{
+        if(event.key==='ArrowDown'||event.key==='Enter'||event.key===' '){
+          event.preventDefault();
+          if(!wrapper.classList.contains('is-open'))button.click();
+        }
+      });
+      menu.addEventListener('keydown',event=>{
+        const items=[...menu.querySelectorAll('button')];
+        const current=items.indexOf(document.activeElement);
+        if(event.key==='ArrowDown'){event.preventDefault();items[Math.min(current+1,items.length-1)]?.focus();}
+        if(event.key==='ArrowUp'){event.preventDefault();items[Math.max(current-1,0)]?.focus();}
+        if(event.key==='Escape')close(true);
+      });
+
+      select.addEventListener('change',sync);
+      wrapper.append(button,menu);
+      sync();
+    });
+
+    const dateInput=document.getElementById('giorno');
+    if(dateInput){
+      const wrapper=document.createElement('span');
+      wrapper.className='custom-date';
+      dateInput.after(wrapper);
+      wrapper.append(dateInput);
+
+      dateInput.classList.add('custom-native-date');
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='custom-date-button';
+      button.setAttribute('aria-haspopup','dialog');
+      button.setAttribute('aria-expanded','false');
+      button.innerHTML='<span class="custom-date-icon" aria-hidden="true"></span><span class="custom-date-text">Scegli una data</span>';
+      const menu=document.createElement('div');
+      menu.className='custom-date-menu';
+      menu.setAttribute('role','dialog');
+      menu.setAttribute('aria-label','Seleziona una data');
+      wrapper.append(button,menu);
+
+      const dateText=button.querySelector('.custom-date-text');
+      const today=new Date();
+      today.setHours(0,0,0,0);
+      let visibleMonth=new Date(today.getFullYear(),today.getMonth(),1);
+
+      const dateKey=date=>{
+        const y=date.getFullYear();
+        const m=String(date.getMonth()+1).padStart(2,'0');
+        const d=String(date.getDate()).padStart(2,'0');
+        return `${y}-${m}-${d}`;
+      };
+      const parseDate=value=>{
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;
+        const [y,m,d]=value.split('-').map(Number);
+        return new Date(y,m-1,d);
+      };
+      const minimumDate=()=>parseDate(dateInput.min)||today;
+      const formatDate=date=>date.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'long',year:'numeric'});
+      const close=(restoreFocus=false)=>{
+        wrapper.classList.remove('is-open');
+        button.setAttribute('aria-expanded','false');
+        if(restoreFocus)button.focus();
+      };
+      const render=()=>{
+        const min=minimumDate();
+        const year=visibleMonth.getFullYear();
+        const month=visibleMonth.getMonth();
+        const mondayOffset=(new Date(year,month,1).getDay()+6)%7;
+        const daysInMonth=new Date(year,month+1,0).getDate();
+        const selected=parseDate(dateInput.value);
+        const prevMonth=new Date(year,month-1,1);
+        const prevDisabled=prevMonth.getFullYear()<min.getFullYear()||(prevMonth.getFullYear()===min.getFullYear()&&prevMonth.getMonth()<min.getMonth());
+
+        menu.innerHTML=`
+          <div class="custom-date-header">
+            <button type="button" class="custom-date-prev" aria-label="Mese precedente" ${prevDisabled?'disabled':''}>‹</button>
+            <div class="custom-date-title">${visibleMonth.toLocaleDateString('it-IT',{month:'long',year:'numeric'})}</div>
+            <button type="button" class="custom-date-next" aria-label="Mese successivo">›</button>
+          </div>
+          <div class="custom-date-week" aria-hidden="true">
+            <span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span>
+          </div>
+          <div class="custom-date-grid"></div>`;
+
+        menu.querySelector('.custom-date-prev').addEventListener('click',()=>{
+          visibleMonth=new Date(year,month-1,1);render();menu.querySelector('.custom-date-prev')?.focus();
+        });
+        menu.querySelector('.custom-date-next').addEventListener('click',()=>{
+          visibleMonth=new Date(year,month+1,1);render();menu.querySelector('.custom-date-next')?.focus();
+        });
+        const grid=menu.querySelector('.custom-date-grid');
+        for(let i=0;i<mondayOffset;i++)grid.append(document.createElement('span'));
+        for(let day=1;day<=daysInMonth;day++){
+          const date=new Date(year,month,day);
+          const dayButton=document.createElement('button');
+          dayButton.type='button';
+          dayButton.textContent=String(day);
+          dayButton.setAttribute('aria-label',formatDate(date));
+          if(dateKey(date)===dateKey(today))dayButton.classList.add('is-today');
+          if(selected&&dateKey(date)===dateKey(selected))dayButton.classList.add('is-selected');
+          if(date<min)dayButton.disabled=true;
+          dayButton.addEventListener('click',()=>{
+            dateInput.value=dateKey(date);
+            dateInput.dispatchEvent(new Event('change',{bubbles:true}));
+            dateText.textContent=formatDate(date);
+            close(true);
+          });
+          grid.append(dayButton);
+        }
+      };
+
+      button.addEventListener('click',()=>{
+        closeCustomSelects();
+        const open=!wrapper.classList.contains('is-open');
+        wrapper.classList.toggle('is-open',open);
+        button.setAttribute('aria-expanded',String(open));
+        if(open){
+          const selected=parseDate(dateInput.value);
+          visibleMonth=selected?new Date(selected.getFullYear(),selected.getMonth(),1):new Date(today.getFullYear(),today.getMonth(),1);
+          render();
+          menu.querySelector('.is-selected,.is-today,.custom-date-next')?.focus();
+        }
+      });
+      menu.addEventListener('keydown',event=>{if(event.key==='Escape')close(true);});
+      menu.addEventListener('click',event=>event.stopPropagation());
+      dateInput.addEventListener('change',()=>{
+        const selected=parseDate(dateInput.value);
+        dateText.textContent=selected?formatDate(selected):'Scegli una data';
+      });
+    }
+
+    document.addEventListener('click',event=>{
+      if(!event.target.closest('.custom-select')&&!event.target.closest('.custom-date')){
+        closeCustomSelects();
+        document.querySelectorAll('.custom-date.is-open').forEach(wrapper=>{
+          wrapper.classList.remove('is-open');
+          wrapper.querySelector('.custom-date-button')?.setAttribute('aria-expanded','false');
+        });
+      }
+    });
+
+let selectedFrame='',frameKind='vista';
     const stage=document.getElementById('three-stage'),status=document.getElementById('three-status');
     const material=document.getElementById('materiale'),thickness=document.getElementById('spessore'),widthSelect=document.getElementById('larghezza'),shape=document.getElementById('forma'),color=document.getElementById('colore'),brand=document.getElementById('marca');
     const frameAngle=document.getElementById('frame-angle');
@@ -49,7 +262,7 @@
     [material,thickness,widthSelect,shape,color,brand].forEach(control=>control.addEventListener('change',()=>{clearSavedPreference();updatePreview();}));
     document.querySelectorAll('[data-kind]').forEach(button=>button.addEventListener('click',()=>{frameKind=button.dataset.kind;clearSavedPreference();document.querySelectorAll('[data-kind]').forEach(other=>other.setAttribute('aria-pressed',other===button));updatePreview();}));
     frameAngle.addEventListener('input',()=>{yaw=Number(frameAngle.value);applyYaw();});document.getElementById('reset-view').addEventListener('click',()=>{yaw=0;applyYaw();});
-    document.getElementById('save-preference').addEventListener('click',()=>{selectedFrame=preferenceText();const summary=document.getElementById('preference-summary');summary.textContent=`Preferenza aggiunta alla visita: ${selectedFrame}.`;summary.classList.add('show');document.getElementById('form-selected').textContent=`Montatura richiesta: ${selectedFrame}`;document.getElementById('servizio').value=frameKind==='vista'?'Consulenza occhiali da vista':'Occhiali da sole';document.getElementById('bookModel').value=selectedFrame;document.getElementById('appuntamento').scrollIntoView({behavior:'smooth'});location.hash='appuntamento';});
+    document.getElementById('save-preference').addEventListener('click',()=>{selectedFrame=preferenceText();const summary=document.getElementById('preference-summary');summary.textContent=`Preferenza aggiunta alla visita: ${selectedFrame}.`;summary.classList.add('show');document.getElementById('form-selected').textContent=`Montatura richiesta: ${selectedFrame}`;const servizio=document.getElementById('servizio');servizio.value=frameKind==='vista'?'Consulenza occhiali da vista':'Occhiali da sole';servizio.dispatchEvent(new Event('change',{bubbles:true}));document.getElementById('bookModel').value=selectedFrame;document.getElementById('appuntamento').scrollIntoView({behavior:'smooth'});location.hash='appuntamento';});
     createScene();updatePreview();applyYaw();document.getElementById('year').textContent=new Date().getFullYear();
     const dateField=document.getElementById('giorno'),today=new Date();dateField.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
     document.getElementById('booking-form').addEventListener('submit',e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;const data=new FormData(e.currentTarget),subject='Richiesta appuntamento — '+data.get('nome');const body=`Buongiorno Ottica Dal Canto,\n\nvorrei richiedere un appuntamento.\n\nNome: ${data.get('nome')}\nTelefono: ${data.get('telefono')}\nEsigenza: ${data.get('servizio')}\nPreferenza montatura: ${selectedFrame||document.getElementById('bookModel').value||'nessuna indicata'}\nGiorno preferito: ${data.get('giorno')}\nNote: ${data.get('messaggio')||'—'}\n\nResto in attesa di conferma. Grazie.`;const params=new URLSearchParams({view:'cm',fs:'1',to:'otticadalcanto@libero.it',su:subject,body}),gmailUrl='https://mail.google.com/mail/?'+params.toString();document.getElementById('success').style.display='block';const composeWindow=window.open(gmailUrl,'_blank');if(composeWindow){composeWindow.opener=null;}else{window.location.href=`mailto:otticadalcanto@libero.it?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;}});

@@ -101,6 +101,26 @@
         <a href="#lenti">Su misura</a
         ><a class="btn" href="#appuntamento">Prenota ↗</a
         ><a href="#dove">Contatti</a>
+        <form class="desktop-search" id="desktop-search" role="search">
+          <label class="sr-only" for="desktop-search-input">Cerca nel sito</label>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="10.5" cy="10.5" r="5.5"></circle>
+            <path d="m14.5 14.5 5 5"></path>
+          </svg>
+          <input
+            autocomplete="off"
+            aria-controls="desktop-search-results"
+            id="desktop-search-input"
+            placeholder="Cerca nel sito"
+            type="search"
+          />
+          <button aria-label="Avvia ricerca" type="submit">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m9 5 7 7-7 7"></path>
+            </svg>
+          </button>
+          <ul aria-label="Risultati ricerca" id="desktop-search-results" hidden></ul>
+        </form>
         <div class="desktop-socials" aria-label="Social">
           <a
             aria-label="Instagram"
@@ -159,6 +179,26 @@
             </svg>
           </button>
         </div>
+        <form class="mobile-search" id="mobile-search" role="search">
+          <label class="sr-only" for="mobile-search-input">Cerca nel sito</label>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="10.5" cy="10.5" r="5.5"></circle>
+            <path d="m14.5 14.5 5 5"></path>
+          </svg>
+          <input
+            autocomplete="off"
+            aria-controls="mobile-search-results"
+            id="mobile-search-input"
+            placeholder="Cerca nel sito"
+            type="search"
+          />
+          <button aria-label="Avvia ricerca" type="submit">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m9 5 7 7-7 7"></path>
+            </svg>
+          </button>
+          <ul aria-label="Risultati ricerca" id="mobile-search-results" hidden></ul>
+        </form>
         <nav aria-label="Navigazione mobile" class="mobile-menu-links">
           <a class="mobile-menu-featured" data-mobile-menu-link href="#montature">Montature</a>
           <a data-mobile-menu-link href="#servizi">Servizi</a>
@@ -197,7 +237,6 @@
     </header>
     <section class="hero">
       <div class="hero-copy">
-        <div class="eyebrow">CECINA / EYEWEAR STUDIO</div>
         <h1>Il mondo,<br />con altri <i>occhi.</i></h1>
         <p>
           Una montatura che racconta chi sei. Scopri il tuo stile, prova gli
@@ -223,7 +262,6 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Come possiamo aiutarti</div>
             <h2>Una scelta che ti somiglia.</h2>
           </div>
           <p>
@@ -287,7 +325,6 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="eyebrow">La tua idea di montatura</div>
             <h2>Componi la tua preferenza.</h2>
           </div>
           <p>
@@ -429,7 +466,6 @@
       </div>
     </section>
     <section id="lenti">
-      <div class="tag">03 / SU MISURA</div>
       <h2>Configura i tuoi occhiali</h2>
       <div class="panel">
         <form id="lensform">
@@ -475,8 +511,7 @@
           <p class="notice">
             La gradazione delle lenti a contatto non equivale necessariamente a
             quella degli occhiali. La preparazione richiede conferma e verifica
-            dell’ottico. Pagamento in negozio. In questa demo nessun dato viene
-            inviato.
+            dell’ottico. Pagamento in negozio.
           </p>
           <button>Prepara riepilogo richiesta</button>
         </form>
@@ -486,12 +521,11 @@
     <section class="appointment" id="appuntamento">
       <div class="wrap appointment-grid">
         <div class="appointment-copy">
-          <div class="eyebrow">Il tuo tempo, la nostra attenzione</div>
           <h2>Fissiamo un momento per te.</h2>
           <p>
-            Compila il modulo: Gmail si aprirà con destinatario e messaggio già
-            compilati. Controlla la richiesta e premi Invia. Il negozio ti
-            ricontatterà per confermare giorno e orario.
+            Compila il modulo: si aprirà il tuo programma email con destinatario
+            e messaggio già compilati. Controlla la richiesta e premi Invia.
+            Il negozio ti ricontatterà per confermare giorno e orario.
           </p>
           <div class="contact-line">
             <div class="eyebrow">Preferisci chiamare?</div>
@@ -555,11 +589,11 @@
             </div>
           </div>
           <p class="form-note">
-            Si aprirà Gmail per inviare la richiesta a otticadalcanto@libero.it.
-            Il negozio confermerà direttamente la visita.
+            Si aprirà il tuo programma email per inviare la richiesta a
+            otticadalcanto@libero.it. Il negozio confermerà direttamente la visita.
           </p>
           <button class="button" type="submit">
-            Apri Gmail e invia la richiesta <span>↗</span>
+            Invia la richiesta <span>↗</span>
           </button>
           <div class="success" id="success" role="status">
             Si sta aprendo il tuo programma email con la richiesta compilata.
@@ -567,62 +601,10 @@
         </form>
       </div>
     </section>
-    <section class="dark" hidden="" id="visite" style="display: none">
-      <div class="tag">04 / IN NEGOZIO</div>
-      <h2>Prenota un appuntamento</h2>
-      <div class="grid">
-        <details class="panel">
-          <summary>
-            Simulazione locale appuntamento (solo dati inventati)
-          </summary>
-          <form class="panel" id="booking">
-            <p class="muted">Usa esclusivamente dati inventati.</p>
-            <label
-              >Montatura preferita (facoltativa)<input
-                id="bookModel"
-                name="Modello" /></label
-            ><label>Nome e cognome<input name="Nome" required="" /></label
-            ><label>Telefono o email<input name="Contatto" required="" /></label
-            ><label
-              >Servizio<select name="Servizio">
-                <option>Controllo visivo</option>
-                <option>Prova montature</option>
-                <option>Consulenza lenti a contatto</option>
-                <option>Ritiro occhiali</option>
-              </select></label
-            ><label
-              >Data preferita<input
-                name="Data"
-                required=""
-                type="date" /></label
-            ><label
-              >Orario preferito<input
-                name="Ora"
-                required=""
-                type="time" /></label
-            ><button>Prepara richiesta</button>
-            <p class="muted">Demo: nessuna prenotazione effettiva.</p>
-            <pre id="bookout" style="white-space: pre-wrap"></pre>
-          </form>
-        </details>
-        <div class="panel">
-          <h3>Vieni a trovarci</h3>
-          <p>Piazza della Libertà 34/35, 57023 Cecina (LI)</p>
-          <p>
-            <a href="tel:+390586631787">0586 631787</a><br /><a
-              href="mailto:otticadalcanto@libero.it"
-              >otticadalcanto@libero.it</a
-            >
-          </p>
-          <a class="btn" href="#dove">Orari e indicazioni</a>
-        </div>
-      </div>
-    </section>
     <section class="reviews" id="recensioni">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Dicono di noi</div>
             <h2>Le parole dei nostri clienti.</h2>
           </div>
           <div class="reviews-summary" id="reviews-summary">
@@ -662,7 +644,6 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Ti aspettiamo in negozio</div>
             <h2>Nel centro di Cecina.</h2>
           </div>
           <a
@@ -731,26 +712,6 @@
           </div>
         </div>
       </div>
-    </section>
-    <section class="compact" hidden="" id="tracking" style="display: none">
-      <details class="panel">
-        <summary>Segui la tua richiesta</summary>
-        <p class="muted">Stato dimostrativo, salvato in questo browser.</p>
-        <label
-          >Codice richiesta<input id="trackCode" placeholder="DEMO-…" /></label
-        ><button id="trackBtn">Controlla stato</button>
-        <p aria-live="polite" id="trackResult"></p>
-      </details>
-    </section>
-    <section hidden="" style="display: none">
-      <details class="panel">
-        <summary>Area gestione richieste · demo</summary>
-        <h3>Richieste dimostrative</h3>
-        <div id="requestList"></div>
-        <button id="clearRequests" type="button">
-          Cancella richieste demo
-        </button>
-      </details>
     </section>
     <footer class="footer">
       <div class="wrap">
@@ -836,7 +797,7 @@
               La scelta riguarda la mappa Google. Le foto sono salvate
               localmente in formato AVIF e i font sono locali di sistema.
               Three.js è caricato da cdnjs, che può ricevere dati tecnici. Le
-              funzioni dimostrative utilizzano memoria locale. Non sono
+              La gestione delle preferenze utilizza memoria locale. Non sono
               configurati pixel pubblicitari. Prima della pubblicazione
               verificare richieste di rete, cookie e consenso effettivi.
             </p>
@@ -880,29 +841,18 @@
     </footer>
     <script src="script.js"></script>
     <script src="mobile-menu.js"></script>
+    <script src="search.js"></script>
     <script src="footer.js"></script>
     <dialog
       aria-labelledby="cookie-title"
       class="cookie-panel"
       id="cookie-panel"
     >
-      <h2 id="cookie-title">Preferenze cookie</h2>
-      <p>
-        Scegli se caricare la mappa interattiva di Google. La scelta vale per
-        questo browser; per modificarla in seguito, usa Gestisci cookie nel
-        footer. Google riceverà dati di connessione quando la mappa viene
-        caricata.
-      </p>
-      <label class="cookie-check"
-        ><input id="map-choice" type="checkbox" /> Sì, mostra la mappa Google su
-        questo dispositivo</label
-      >
+      <h2 id="cookie-title">Mappa Google</h2>
+      <p>Per visualizzare la mappa interattiva è necessario il consenso al caricamento dei dati da Google Maps. È possibile modificare la scelta in seguito dal footer.</p>
       <div class="cookie-actions">
-        <button class="button" id="accept-all-map" type="button">
-          Accetta tutti</button
-        ><button class="button" id="save-cookie-choice" type="button">
-          Salva preferenze personalizzate</button
-        ><button id="necessary-only" type="button">Rifiuta</button>
+        <button id="necessary-only" type="button">Rifiuta</button
+        ><button class="button" id="accept-all-map" type="button">Accetta</button>
       </div>
     </dialog>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>

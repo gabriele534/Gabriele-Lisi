@@ -58,7 +58,7 @@
 
     if (event.key !== "Tab") return;
 
-    const focusable = [...menu.querySelectorAll("button, a[href]")]
+    const focusable = [...menu.querySelectorAll("button, a[href], input")]
       .filter((element) => !element.hasAttribute("disabled") && element.getClientRects().length);
     const first = focusable[0];
     const last = focusable.at(-1);
